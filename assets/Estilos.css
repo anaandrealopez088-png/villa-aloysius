@@ -1,0 +1,127 @@
+/* ============================================================
+   VILLA ALOYSIUS · SISTEMA DE DISEÑO GLOBAL
+   Se aplica a TODAS las páginas que enlazan este archivo.
+   ============================================================ */
+
+:root{
+    /* Tokens que ya usan tus páginas */
+    --azul-boton:#5a67d8;
+    --azul-boton-hover:#4c51bf;
+    --azul-oscuro:#2d3748;
+    /* Paleta del diseño de bienvenida */
+    --va-rosa:#fdeef9; --va-lila:#eef0ff; --va-cielo:#eaf4ff;
+    --va-tinta:#2d3748; --va-suave:#718096; --va-borde:#e2e8f0;
+    --va-oro:#d69e2e; --va-superficie:#ffffff; --va-pie:#fdf2f8;
+    --va-serif:Georgia,'Times New Roman',serif;
+    --va-sans:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+/* ---------- Fondo pastel + blobs + grano (sin tocar HTML) ---------- */
+body{
+    margin:0;
+    font-family:var(--va-sans) !important;
+    color:var(--va-tinta);
+    background:linear-gradient(160deg,var(--va-rosa) 0%,var(--va-lila) 55%,var(--va-cielo) 100%) !important;
+    background-attachment:fixed !important;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+body:not(.pagina-acceso)::before{
+    content:""; position:fixed; inset:-10%; z-index:-2; pointer-events:none;
+    background:
+        radial-gradient(420px 420px at 8% 6%, rgba(249,168,212,.55), transparent 70%),
+        radial-gradient(380px 380px at 92% 24%, rgba(165,180,252,.5), transparent 70%),
+        radial-gradient(340px 340px at 38% 96%, rgba(147,197,253,.5), transparent 70%);
+    filter:blur(60px);
+    animation:va-flotar 20s ease-in-out infinite alternate;
+}
+body:not(.pagina-acceso)::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes va-flotar{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(36px,26px,0) scale(1.08)}}
+
+/* ---------- Tipografía: títulos serif, como la bienvenida ---------- */
+h1,h2,h3,.navbar-brand,.acceso-titulo,.hero-texto h1{
+    font-family:var(--va-serif) !important;
+    letter-spacing:.2px;
+}
+h1,h2,h3{color:var(--va-tinta)}
+
+::selection{background:rgba(90,103,216,.25)}
+:focus-visible{outline:3px solid rgba(90,103,216,.5); outline-offset:2px; border-radius:6px}
+
+/* ---------- Scrollbar de la bienvenida ---------- */
+html{scrollbar-width:thin; scrollbar-color:rgba(90,103,216,.55) rgba(253,238,249,.6)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:rgba(253,238,249,.6)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--azul-boton),#9f7aea); border-radius:8px; border:2px solid rgba(253,238,249,.9)}
+::-webkit-scrollbar-thumb:hover{background:var(--azul-boton-hover)}
+
+/* ---------- Navbar de cristal ---------- */
+.navbar{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    padding:.85rem 1.6rem;
+    background:rgba(255,255,255,.72); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(226,232,240,.8);
+}
+.navbar-brand{display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:1.15rem; color:var(--va-tinta); text-decoration:none}
+.navbar-user{display:flex; align-items:center; gap:1rem}
+.user-name{color:var(--va-suave); font-weight:600; font-size:.95rem}
+.btn-logout{
+    background:#f56565; color:#fff; text-decoration:none; font-weight:700; font-size:.9rem;
+    padding:.55rem 1.3rem; border-radius:999px; transition:all .25s;
+}
+.btn-logout:hover{background:#e53e3e; transform:translateY(-2px); box-shadow:0 8px 20px rgba(229,62,62,.3)}
+.badge-admin{background:var(--azul-boton); color:#fff; font-size:.7rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; letter-spacing:.5px}
+
+.dashboard-container{max-width:1200px; margin:0 auto; padding:2rem 1.4rem 3rem}
+
+/* ---------- Animación de entrada para todos los contenedores ---------- */
+@keyframes va-aparecer{from{opacity:0; transform:translateY(20px)}to{opacity:1; transform:translateY(0)}}
+.form-card,.table-container,.stat-card,.config-section,.login-container,.registro-container,
+.comprobante-container,.tabs-container,.espacio-card,.menu-card,.tarjeta,.welcome-section{
+    animation:va-aparecer .55s ease both;
+}
+.stats-grid .stat-card:nth-child(2),.espacios-grid .espacio-card:nth-child(2),.menus-grid .menu-card:nth-child(2){animation-delay:.1s}
+.stats-grid .stat-card:nth-child(3),.espacios-grid .espacio-card:nth-child(3),.menus-grid .menu-card:nth-child(3){animation-delay:.2s}
+.espacios-grid .espacio-card:nth-child(4),.menus-grid .menu-card:nth-child(4){animation-delay:.3s}
+
+/* ---------- Micro-interacciones globales ---------- */
+.action-btn,.btn-guardar,.btn-primary,.btn-registro,.btn-next,.btn-submit,.btn-comenzar{
+    transition:transform .25s, box-shadow .25s, background .25s;
+}
+.action-btn:hover,.btn-guardar:hover,.btn-primary:hover,.btn-registro:hover,.btn-next:hover,.btn-submit:hover{
+    transform:translateY(-3px); box-shadow:0 12px 28px rgba(90,103,216,.28);
+}
+input,select,textarea{transition:border-color .25s, box-shadow .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--azul-boton) !important; box-shadow:0 0 0 3px rgba(90,103,216,.12) !important; outline:none}
+
+/* ---------- Tema oscuro global ---------- */
+body.tema-oscuro{
+    background:linear-gradient(160deg,#1a202c 0%,#232c3d 55%,#2d3748 100%) !important;
+    color:#f7fafc;
+}
+body.tema-oscuro:not(.pagina-acceso)::before{opacity:.35}
+body.tema-oscuro h1,body.tema-oscuro h2,body.tema-oscuro h3,body.tema-oscuro .navbar-brand{color:#f7fafc}
+body.tema-oscuro .navbar{background:rgba(26,32,44,.8); border-bottom-color:#4a5568}
+body.tema-oscuro .user-name{color:#a0aec0}
+body.tema-oscuro ::-webkit-scrollbar-track{background:#1a202c}
+body.tema-oscuro ::-webkit-scrollbar-thumb{border-color:#1a202c}
+body.tema-oscuro ::selection{background:rgba(144,205,244,.3)}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive base ---------- */
+@media (max-width:768px){
+    .navbar{padding:.7rem 1rem}
+    .dashboard-container{padding:1.4rem 1rem 2.4rem}
+}

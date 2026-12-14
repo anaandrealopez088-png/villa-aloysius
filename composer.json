@@ -1,0 +1,6 @@
+{
+    "name": "estadias_04/villa-aloysius",
+    "require": {
+        "dompdf/dompdf": "^3.1"
+    }
+}
